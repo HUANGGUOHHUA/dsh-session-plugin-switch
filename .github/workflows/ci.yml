@@ -23,7 +23,8 @@ jobs:
       - name: Clone
         run: |
           set -euo pipefail
-          git init -q .
+          # git init defaults to sha1, which cannot fetch from a sha256 remote.
+          git init -q --object-format=sha256 .
           git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
           git fetch -q --depth=1 origin "${GITHUB_REF}"
           git -c advice.detachedHead=false checkout -q FETCH_HEAD
