@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Conversation plugin switches",
+    "description": "Turns plugins on or off per conversation: a switch hides that plugin's tools from this conversation only. Every conversation starts with every plugin enabled.",
+    "detail": "docs/DETAIL.md"
+  }
+}

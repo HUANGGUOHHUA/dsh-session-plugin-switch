@@ -1,0 +1,63 @@
+{
+  "name": "dsh-session-plugin-switch",
+  "version": "1.0.0",
+  "description": "Per-conversation plugin switches for DeepSeek Harness: turn a plugin's model-facing tools off in one conversation without touching the others.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Huang Guohua",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "session",
+    "per-conversation",
+    "tools",
+    "mcp"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HUANGGUOHHUA/dsh-session-plugin-switch.git"
+  },
+  "homepage": "https://github.com/HUANGGUOHHUA/dsh-session-plugin-switch#readme",
+  "bugs": {
+    "url": "https://github.com/HUANGGUOHHUA/dsh-session-plugin-switch/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "src/",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs/",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check src/attribution.js",
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

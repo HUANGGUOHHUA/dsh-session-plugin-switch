@@ -1,0 +1,3 @@
+- insert:
+    - id: session-plugin-switch
+      name: 'dsh-session-plugin-switch'

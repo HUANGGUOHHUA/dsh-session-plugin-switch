@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# runtime data (lives in $DSH_HOME, but keep it out of a repo copy)
+state.json
+*.tmp
+
+# logs and dumps
+*.log
+npm-debug.log*
+*.tsbuildinfo
+
+# editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# coverage
+coverage/
