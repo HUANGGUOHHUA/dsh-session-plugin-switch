@@ -36,6 +36,13 @@ npm run check && npm test
 
 问题与想法：<https://github.com/HUANGGUOHHUA/dsh-session-plugin-switch/issues>
 
+## CI
+
+仓库是 **sha256 对象格式**（GitHub 建仓时选定的）。`actions/checkout` 用
+`git fetch origin <sha>` 解析提交，这种格式会报 `couldn't find remote ref`，所以
+`.github/workflows/ci.yml` 改成自己 `git init` + `git fetch origin "$GITHUB_REF"`。
+若以后把仓库迁成 sha1，可以直接换回 `actions/checkout`。
+
 ## 提交
 
 - 提交信息用 Conventional Commits（`feat:` / `fix:` / `docs:` / `refactor:` / `test:` / `chore:`）。

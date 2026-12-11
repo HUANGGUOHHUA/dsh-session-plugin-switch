@@ -15,7 +15,19 @@ jobs:
       matrix:
         node: ['20', '22', '24']
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses the SHA-256 object format. actions/checkout
+      # resolves the commit by `git fetch origin <sha>`, which that format
+      # rejects ("couldn't find remote ref"), so clone the workflow ref
+      # directly instead. GITHUB_REF is refs/heads/main on push and
+      # refs/pull/<n>/merge on pull_request; both exist on origin.
+      - name: Clone
+        run: |
+          set -euo pipefail
+          # git init defaults to sha1, which cannot fetch from a sha256 remote.
+          git init -q --object-format=sha256 .
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          git fetch -q --depth=1 origin "${GITHUB_REF}"
+          git -c advice.detachedHead=false checkout -q FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
